@@ -748,9 +748,12 @@ class AnalysisStage(BaseStage):
         if context.existing_info:
             for h in headers_dicts:
                 if h["id"] in context.existing_info:
-                    h["info"] = context.existing_info[h["id"]]
+                    info = context.existing_info[h["id"]].copy()
+                    if not info.get("label"):
+                        info["label"] = h["info"]["label"]
+                    h["info"] = info
                     # Apply type overrides
-                    type_override = context.existing_info[h["id"]].get("type_override")
+                    type_override = info.get("type_override")
                     if type_override in list(conf.TYPE_MAPPING.values()):
                         h["type"] = type_override
 
